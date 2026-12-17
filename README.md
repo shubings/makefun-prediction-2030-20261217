@@ -6,7 +6,10 @@
 
 Competition: [the bounty page](https://make.fun/bounty/u-bryanphan-the-funniest-2030-prediction-in-one-line-52acb5b1)
 
-A deterministic program that writes one funny, believable 2030 prediction: judgmental fridge, gossiping car and toaster, and a human still losing to the snooze button.
+A deterministic, standard-library-only program that writes one funny,
+believable, wholesome prediction about 2030 in a single line (at most
+160 characters): the fridge judges the snacks, the car gossips with the
+toaster, and the human still hits snooze on an alarm clock with a PhD.
 
 ## Run
 
@@ -14,4 +17,7 @@ A deterministic program that writes one funny, believable 2030 prediction: judgm
 python3 main.py
 ```
 
-Writes the entry text to `$MAKEFUN_OUTPUT_DIR/entry.txt` if set, otherwise `/output/entry.txt`, falling back to `./entry.txt`.
+Writes the entry text to `$MAKEFUN_OUTPUT_DIR/entry.txt` when that
+environment variable is set, otherwise to `/output/entry.txt`, falling
+back to `./entry.txt` if neither location is writable. No network, no
+dependencies, same output on every run.

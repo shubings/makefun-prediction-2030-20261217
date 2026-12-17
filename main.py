@@ -1,20 +1,24 @@
-"""The Funniest 2030 Prediction in One Line entry.
+"""Entry for "The Funniest 2030 Prediction in One Line" ($2).
 
-Writes one funny, realistic prediction about 2030 to entry.txt inside
-$MAKEFUN_OUTPUT_DIR when set, otherwise /output/entry.txt, falling
-back to ./entry.txt. Stdlib only, deterministic, no network.
+The brief asks for a single line, at most 160 characters, that is
+funny, easy to believe, and wholesome. The joke here is a contrast:
+by 2030 the appliances around us will plausibly have opinions and
+social lives of their own -- a fridge that judges snacks is only a
+small step from today's smart-home marketing, and a car gossiping
+with a toaster is just the Internet of Things with better PR -- yet
+the human in the middle will still be losing the oldest battle of
+all, against the snooze button, now on an alarm clock with a PhD.
 
-The line: by 2030 the appliances will have opinions and social lives,
-but the human morning routine will be exactly as undefeated as today.
-Judging brief: funny and easy to believe, wholesome, at most 160
-characters. The fridge judging snacks and the car gossiping with the
-toaster are both small steps from today's smart-home marketing, and
-the snooze button needs no futuristic help at all.
+The program is deterministic and uses only the standard library.
+It writes the entry line to entry.txt inside $MAKEFUN_OUTPUT_DIR
+when that variable is set, otherwise to /output/entry.txt, and
+falls back to ./entry.txt if neither location is writable.
 """
 
 import os
 from pathlib import Path
 
+# One line, funny + believable + wholesome, within the 160 limit.
 ENTRY_LINE = (
     "By 2030 my fridge will judge my snacks, my car will gossip with "
     "my toaster, and I'll still hit snooze on an alarm clock with a PhD."
@@ -31,10 +35,17 @@ def candidate_paths():
 
 
 def main() -> None:
+    # Guard the brief locally: exactly one non-empty line, <=160 chars,
+    # so a future edit to the joke can never silently break the rules.
+    assert ENTRY_LINE == ENTRY_LINE.strip() and "\n" not in ENTRY_LINE
     assert 1 <= len(ENTRY_LINE) <= 160, len(ENTRY_LINE)
     payload = ENTRY_LINE + "\n"
     last_error = None
+    seen = set()
     for target in candidate_paths():
+        if target in seen:  # e.g. MAKEFUN_OUTPUT_DIR=/output
+            continue
+        seen.add(target)
         try:
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(payload, encoding="utf-8")
